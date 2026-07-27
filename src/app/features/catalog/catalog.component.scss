@@ -1,8 +1,12 @@
 .catalog-page {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
-  font-family: 'Segoe UI', Roboto, sans-serif;
+  padding: 2rem 1.5rem 4rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
 }
 
 .controls {
@@ -15,48 +19,55 @@
 .search-input {
   flex: 1;
   min-width: 200px;
-  padding: 0.6rem 0.9rem;
-  border: 2px solid #dadce0;
-  border-radius: 6px;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
+  background: var(--color-surface);
+  transition: border-color 0.15s ease;
 
   &:focus-visible {
-    outline: 3px solid #1a73e8;
+    outline: 3px solid var(--color-primary);
     outline-offset: 1px;
+    border-color: var(--color-primary);
   }
 }
 
 .category-select,
 .sort-select {
-  padding: 0.6rem 0.9rem;
-  border: 2px solid #dadce0;
-  border-radius: 6px;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
-  background: #fff;
+  background: var(--color-surface);
+  cursor: pointer;
 }
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 1.5rem;
 }
 
 .product-card {
-  display: block;
-  border: 1px solid #e8eaed;
-  border-radius: 8px;
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
   text-decoration: none;
   color: inherit;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
   }
 
   &:focus-visible {
-    outline: 3px solid #1a73e8;
+    outline: 3px solid var(--color-primary);
     outline-offset: 2px;
   }
 }
@@ -65,43 +76,47 @@
   width: 100%;
   height: 160px;
   object-fit: contain;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .product-title {
   font-size: 0.95rem;
+  font-weight: 600;
   margin: 0 0 0.5rem;
-  // Clamp long titles to 2 lines rather than letting the grid go ragged
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: 2.6em;
 }
 
 .product-price {
   font-weight: 700;
-  color: #1a73e8;
-  margin: 0 0 0.25rem;
+  color: var(--color-primary);
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
 }
 
 .product-rating {
   font-size: 0.85rem;
-  color: #5f6368;
+  color: var(--color-text-muted);
   margin: 0;
+  margin-top: auto;
 }
 
-// --- Skeleton loading state ---
+/* --- Skeleton loading state --- */
 .skeleton-card {
-  border: 1px solid #e8eaed;
-  border-radius: 8px;
-  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
 }
 
 .skeleton-image {
   width: 100%;
   height: 160px;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
   background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
@@ -117,33 +132,33 @@
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
-// --- Error / empty states ---
+/* --- Error / empty states --- */
 .error-state,
 .empty-state {
   text-align: center;
-  padding: 3rem 1rem;
-  color: #5f6368;
+  padding: 4rem 1rem;
+  color: var(--color-text-muted);
 
   button {
     margin-top: 1rem;
-    padding: 0.6rem 1.2rem;
-    border-radius: 6px;
+    padding: 0.65rem 1.3rem;
+    border-radius: var(--radius-sm);
     border: none;
-    background: #1a73e8;
+    background: var(--color-primary);
     color: #fff;
     cursor: pointer;
     font-weight: 600;
 
+    &:hover {
+      background: var(--color-primary-dark);
+    }
+
     &:focus-visible {
-      outline: 3px solid #202124;
+      outline: 3px solid var(--color-text);
       outline-offset: 2px;
     }
   }
