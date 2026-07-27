@@ -1,0 +1,81 @@
+.detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #1a73e8;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+.detail-category {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #5f6368;
+  letter-spacing: 0.05em;
+}
+
+.detail-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a73e8;
+}
+
+.detail-rating {
+  color: #5f6368;
+}
+
+.detail-description {
+  line-height: 1.6;
+  margin: 1rem 0 1.5rem;
+}
+
+.add-to-cart-btn {
+  padding: 0.75rem 1.5rem;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #1558b0;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #202124;
+    outline-offset: 2px;
+  }
+}
+
+.error-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #5f6368;
+}

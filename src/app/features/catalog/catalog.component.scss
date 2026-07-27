@@ -1,0 +1,150 @@
+.catalog-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid #dadce0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+
+  &:focus-visible {
+    outline: 3px solid #1a73e8;
+    outline-offset: 1px;
+  }
+}
+
+.category-select,
+.sort-select {
+  padding: 0.6rem 0.9rem;
+  border: 2px solid #dadce0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  display: block;
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+  padding: 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #1a73e8;
+    outline-offset: 2px;
+  }
+}
+
+.product-image {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+}
+
+.product-title {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  // Clamp long titles to 2 lines rather than letting the grid go ragged
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price {
+  font-weight: 700;
+  color: #1a73e8;
+  margin: 0 0 0.25rem;
+}
+
+.product-rating {
+  font-size: 0.85rem;
+  color: #5f6368;
+  margin: 0;
+}
+
+// --- Skeleton loading state ---
+.skeleton-card {
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 160px;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// --- Error / empty states ---
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #5f6368;
+
+  button {
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    background: #1a73e8;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+
+    &:focus-visible {
+      outline: 3px solid #202124;
+      outline-offset: 2px;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<div class="detail-page">
+  <a routerLink="/" class="back-link">← Back to catalog</a>
+
+  @if (loading()) {
+    <p>Loading product...</p>
+  }
+
+  @if (error() && !loading()) {
+    <div class="error-state">
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (product(); as p) {
+    <div class="detail-content">
+      <img [src]="p.image" [alt]="p.title" class="detail-image" />
+      <div class="detail-info">
+        <h1>{{ p.title }}</h1>
+        <p class="detail-category">{{ p.category }}</p>
+        <p class="detail-price">{{ p.price | currency }}</p>
+        <p class="detail-rating">⭐ {{ p.rating.rate }} ({{ p.rating.count }} reviews)</p>
+        <p class="detail-description">{{ p.description }}</p>
+        <button type="button" class="add-to-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  }
+</div>
