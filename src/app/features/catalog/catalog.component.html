@@ -61,12 +61,11 @@
       <div class="product-grid">
         @for (product of filteredProducts(); track product.id) {
           <a class="product-card" [routerLink]="['/product', product.id]">
+            <span class="category-badge">{{ product.category }}</span>
             <img [src]="product.image" [alt]="product.title" class="product-image" />
             <h3 class="product-title">{{ product.title }}</h3>
             <p class="product-price">{{ product.price | currency }}</p>
-            <p class="product-rating">
-              ⭐ {{ product.rating.rate }} ({{ product.rating.count }})
-            </p>
+            <app-star-rating [rating]="product.rating.rate" [count]="product.rating.count" />
           </a>
         }
       </div>

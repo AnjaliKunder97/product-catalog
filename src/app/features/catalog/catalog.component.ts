@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { ProductService, Product } from '../../core/services/product.service';
+import { StarRatingComponent } from '../../shared/components/star-rating/star-rating.component';
 
 type SortOption = 'default' | 'price-asc' | 'price-desc' | 'rating-desc';
 
 @Component({
   selector: 'app-catalog',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, StarRatingComponent],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
 })
