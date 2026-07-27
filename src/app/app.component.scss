@@ -1,0 +1,39 @@
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--color-text);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-link,
+.cart-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.logo-link {
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.cart-link {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--color-primary-dark);
+  }
+}

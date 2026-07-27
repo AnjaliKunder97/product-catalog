@@ -20,7 +20,7 @@
         <p class="detail-price">{{ p.price | currency }}</p>
         <p class="detail-rating">⭐ {{ p.rating.rate }} ({{ p.rating.count }} reviews)</p>
         <p class="detail-description">{{ p.description }}</p>
-        <button type="button" class="add-to-cart-btn">Add to Cart</button>
+        <button type="button" (click)="onAddToCart()" class="add-to-cart-btn">{{ justAdded() ? 'Added!' : 'Add to Cart' }}</button>
       </div>
     </div>
   }
