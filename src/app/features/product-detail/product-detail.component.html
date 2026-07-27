@@ -18,9 +18,11 @@
         <h1>{{ p.title }}</h1>
         <p class="detail-category">{{ p.category }}</p>
         <p class="detail-price">{{ p.price | currency }}</p>
-        <p class="detail-rating">⭐ {{ p.rating.rate }} ({{ p.rating.count }} reviews)</p>
+        <app-star-rating [rating]="p.rating.rate" [count]="p.rating.count" />
         <p class="detail-description">{{ p.description }}</p>
-        <button type="button" (click)="onAddToCart()" class="add-to-cart-btn">{{ justAdded() ? 'Added!' : 'Add to Cart' }}</button>
+        <button type="button" class="add-to-cart-btn" (click)="onAddToCart()">
+          {{ justAdded() ? 'Added!' : 'Add to Cart' }}
+        </button>
       </div>
     </div>
   }

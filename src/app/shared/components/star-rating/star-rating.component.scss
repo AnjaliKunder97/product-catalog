@@ -1,0 +1,30 @@
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.star {
+  color: #dadce0;
+  font-size: 1rem;
+  line-height: 1;
+
+  &.filled {
+    color: #fbbc04;
+  }
+
+  // Half stars use a gradient clip for a filled-left, empty-right look
+  // without needing a separate icon set.
+  &.half {
+    background: linear-gradient(90deg, #fbbc04 50%, #dadce0 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.rating-text {
+  margin-left: 0.35rem;
+}
