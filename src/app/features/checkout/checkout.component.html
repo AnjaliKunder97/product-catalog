@@ -1,0 +1,124 @@
+<div class="checkout-page">
+  @if (orderPlaced()) {
+    <div class="order-confirmation">
+      <div class="confirmation-icon" aria-hidden="true">✓</div>
+      <h1>Order Placed!</h1>
+      <p>Thank you for your order. Redirecting you back to the catalog...</p>
+    </div>
+  } @else {
+    <h1>Checkout</h1>
+
+    @if (cartStore.items().length === 0) {
+      <div class="empty-checkout">
+        <p>Your cart is empty - nothing to check out.</p>
+        <a routerLink="/">Browse products</a>
+      </div>
+    } @else {
+      <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout-form">
+        <fieldset>
+          <legend>Contact Information</legend>
+
+          <div class="form-field">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" formControlName="fullName" />
+            @if (f.fullName.invalid && f.fullName.touched) {
+              <span class="error-message">
+                @if (f.fullName.errors?.['required']) {
+                  Full name is required.
+                } @else if (f.fullName.errors?.['minlength']) {
+                  Name must be at least 2 characters.
+                }
+              </span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" />
+            @if (f.email.invalid && f.email.touched) {
+              <span class="error-message">
+                @if (f.email.errors?.['required']) {
+                  Email is required.
+                } @else if (f.email.errors?.['email']) {
+                  Please enter a valid email address.
+                }
+              </span>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Shipping Address</legend>
+
+          <div class="form-field">
+            <label for="address">Street Address</label>
+            <input id="address" type="text" formControlName="address" />
+            @if (f.address.invalid && f.address.touched) {
+              <span class="error-message">Address is required.</span>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="city">City</label>
+              <input id="city" type="text" formControlName="city" />
+              @if (f.city.invalid && f.city.touched) {
+                <span class="error-message">City is required.</span>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="postalCode">Postal Code</label>
+              <input id="postalCode" type="text" formControlName="postalCode" />
+              @if (f.postalCode.invalid && f.postalCode.touched) {
+                <span class="error-message">Enter a valid postal code (4-6 digits).</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Payment (Demo Only - No Real Payment Processed)</legend>
+
+          <div class="form-field">
+            <label for="cardNumber">Card Number</label>
+            <input
+              id="cardNumber"
+              type="text"
+              formControlName="cardNumber"
+              placeholder="16 digits, no spaces"
+              maxlength="16"
+            />
+            @if (f.cardNumber.invalid && f.cardNumber.touched) {
+              <span class="error-message">Enter a valid 16-digit card number.</span>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="expiryDate">Expiry (MM/YY)</label>
+              <input id="expiryDate" type="text" formControlName="expiryDate" placeholder="MM/YY" />
+              @if (f.expiryDate.invalid && f.expiryDate.touched) {
+                <span class="error-message">Enter a valid expiry date (MM/YY).</span>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="cvv">CVV</label>
+              <input id="cvv" type="text" formControlName="cvv" maxlength="4" />
+              @if (f.cvv.invalid && f.cvv.touched) {
+                <span class="error-message">Enter a valid CVV (3-4 digits).</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="order-summary">
+          <p>Total: <strong>{{ cartStore.totalPrice() | currency }}</strong></p>
+        </div>
+
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+    }
+  }
+</div>
