@@ -11,9 +11,13 @@
   "files": [
     "src/main.ts",
     "src/main.server.ts",
-    "src/server.ts"
+    "src/server.ts",
+    ".storybook/main.ts",
+    ".storybook/preview.ts"
   ],
   "include": [
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+    "src/**/*.stories.ts",
+    ".storybook/**/*.ts"
   ]
 }
