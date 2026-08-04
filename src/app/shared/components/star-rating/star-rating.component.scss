@@ -19,6 +19,7 @@
   // without needing a separate icon set.
   &.half {
     background: linear-gradient(90deg, #fbbc04 50%, #dadce0 50%);
+    /* stylelint-disable-next-line property-no-vendor-prefix -- kept for older Safari, which doesn't support the unprefixed property for text clipping */
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

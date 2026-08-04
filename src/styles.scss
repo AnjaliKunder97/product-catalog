@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+
 /* ---------- Design tokens ----------
    CSS custom properties defined here cascade into every component's
    styles automatically, even with Angular's view encapsulation, because
@@ -9,18 +10,15 @@
   --color-text: #202124;
   --color-text-muted: #5f6368;
   --color-border: #e8eaed;
-  --color-surface: #ffffff;
+  --color-surface: #fff;
   --color-background: #f8f9fa;
   --color-danger: #d93025;
-
   --radius-sm: 6px;
   --radius-md: 10px;
-
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
-
-  --font-sans: 'Inter', 'Segoe UI', Roboto, -apple-system, sans-serif;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 8%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 10%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 16%);
+  --font-sans: 'Inter', 'Segoe UI', roboto, -apple-system, sans-serif;
 }
 
 * {

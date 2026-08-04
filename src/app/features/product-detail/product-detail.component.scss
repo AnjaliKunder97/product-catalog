@@ -27,7 +27,7 @@
   padding: 2rem;
   box-shadow: var(--shadow-sm);
 
-  @media (max-width: 640px) {
+  @media (width <= 640px) {
     grid-template-columns: 1fr;
     padding: 1.25rem;
     gap: 1.5rem;
@@ -47,7 +47,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--color-primary);
-  background: rgba(26, 115, 232, 0.08);
+  background: rgb(26 115 232 / 8%);
   padding: 0.3rem 0.7rem;
   border-radius: 100px;
   margin-bottom: 0.75rem;
