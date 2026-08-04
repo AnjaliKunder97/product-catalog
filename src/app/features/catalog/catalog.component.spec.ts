@@ -1,13 +1,24 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideMockStore } from '@ngrx/store/testing';
 import { CatalogComponent } from './catalog.component';
+import { initialProductState } from '../../store/products/product.reducer';
 
 describe('CatalogComponent - debounced search', () => {
   let component: CatalogComponent;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [CatalogComponent, HttpClientTestingModule],
+      imports: [CatalogComponent],
+      providers: [
+        // The component now reads product/category/loading/error state from
+        // the Store rather than calling ProductService directly, so these
+        // tests - which only exercise the local search-debounce behaviour -
+        // provide a MockStore with a fixed initial state instead of standing
+        // up the real Store + Effects + HttpClient chain.
+        provideMockStore({
+          initialState: { products: initialProductState },
+        }),
+      ],
     });
     const fixture = TestBed.createComponent(CatalogComponent);
     component = fixture.componentInstance;

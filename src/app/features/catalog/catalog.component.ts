@@ -1,9 +1,17 @@
 import { Component, OnInit, OnDestroy, inject, signal, computed } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Store } from '@ngrx/store';
 import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
-import { ProductService, Product } from '../../core/services/product.service';
 import { StarRatingComponent } from '../../shared/components/star-rating/star-rating.component';
+import { ProductActions } from '../../store/products/product.actions';
+import {
+  selectAllProducts,
+  selectCategories,
+  selectProductsLoading,
+  selectProductsError,
+} from '../../store/products/product.selectors';
 
 type SortOption = 'default' | 'price-asc' | 'price-desc' | 'rating-desc';
 
@@ -15,20 +23,26 @@ type SortOption = 'default' | 'price-asc' | 'price-desc' | 'rating-desc';
   styleUrl: './catalog.component.scss',
 })
 export class CatalogComponent implements OnInit, OnDestroy {
-  private productService = inject(ProductService);
+  private store = inject(Store);
 
-  // --- Raw data from the API, fetched once ---
-  private allProducts = signal<Product[]>([]);
-  categories = signal<string[]>([]);
+  // --- Raw data now lives in the NgRx Store (products feature slice), not
+  // locally on the component. Converted to Signals via toSignal() so the
+  // rest of the component - and the template - can stay Signal-based,
+  // exactly as it was before. This is a deliberate architecture choice:
+  // shared/entity data goes through the Store (Actions -> Effects ->
+  // Reducer), while ephemeral, component-local UI state (search, filter,
+  // sort below) stays as plain Signals. Same reasoning NgRx recommends for
+  // when to reach for the Store vs. local state. ---
+  private allProducts = toSignal(this.store.select(selectAllProducts), { initialValue: [] });
+  categories = toSignal(this.store.select(selectCategories), { initialValue: [] });
+  loading = toSignal(this.store.select(selectProductsLoading), { initialValue: true });
+  error = toSignal(this.store.select(selectProductsError), { initialValue: null });
 
-  // --- UI state driven by user input ---
+  // --- UI state driven by user input (stays local - no reason for this to
+  // live in the global Store, nothing else needs it) ---
   searchTerm = signal('');
   selectedCategory = signal<string>('all');
   sortOption = signal<SortOption>('default');
-
-  // --- Loading / error state ---
-  loading = signal(true);
-  error = signal<string | null>(null);
 
   // --- The debounce pipeline for search ---
   private searchInput$ = new Subject<string>();
@@ -81,28 +95,11 @@ export class CatalogComponent implements OnInit, OnDestroy {
   }
 
   private loadProducts(): void {
-    this.loading.set(true);
-    this.error.set(null);
-
-    this.productService.getProducts().subscribe({
-      next: (products) => {
-        this.allProducts.set(products);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set('Could not load products. Please try again.');
-        this.loading.set(false);
-      },
-    });
+    this.store.dispatch(ProductActions.loadProducts());
   }
 
   private loadCategories(): void {
-    this.productService.getCategories().subscribe({
-      next: (categories) => this.categories.set(categories),
-      // Deliberately no error handling shown here: if categories fail to
-      // load, the filter dropdown just won't populate - not critical
-      // enough to show a full error state for.
-    });
+    this.store.dispatch(ProductActions.loadCategories());
   }
 
   private setupSearchDebounce(): void {
