@@ -58,10 +58,19 @@ export class CatalogComponent implements OnInit, OnDestroy {
       result = result.filter((p) => p.category === category);
     }
 
-    // 2. Filter by search term (case-insensitive, matches title)
+    // 2. Filter by search term - case-insensitive, matches title AND
+    // description, and splits multi-word queries so word order doesn't
+    // matter. "cotton shirt" now matches "Classic Cotton T-Shirt" even
+    // though that exact phrase never appears - previously this only did a
+    // single-field, single-phrase substring match, which missed both
+    // legitimate cases.
     const term = this.searchTerm().trim().toLowerCase();
     if (term) {
-      result = result.filter((p) => p.title.toLowerCase().includes(term));
+      const words = term.split(/\s+/).filter(Boolean);
+      result = result.filter((p) => {
+        const haystack = `${p.title} ${p.description}`.toLowerCase();
+        return words.every((word) => haystack.includes(word));
+      });
     }
 
     // 3. Sort
