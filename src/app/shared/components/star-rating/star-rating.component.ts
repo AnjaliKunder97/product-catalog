@@ -14,13 +14,13 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="star-rating" [attr.aria-label]="ariaLabel()">
+    <div class="star-rating" role="img" [attr.aria-label]="ariaLabel()">
       @for (star of stars(); track $index) {
-        <span class="star" [class.filled]="star === 'full'" [class.half]="star === 'half'">
+         <span class="star" aria-hidden="true" [class.filled]="star === 'full'" [class.half]="star === 'half'">
           ★
         </span>
       }
-      <span class="rating-text">{{ rating() }} ({{ count() }})</span>
+      <span class="rating-text" aria-hidden="true">{{ rating() }} ({{ count() }})</span>
     </div>
   `,
   styleUrl: './star-rating.component.scss',

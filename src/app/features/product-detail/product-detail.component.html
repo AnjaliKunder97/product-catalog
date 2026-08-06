@@ -2,11 +2,11 @@
   <a routerLink="/" class="back-link">← Back to catalog</a>
 
   @if (loading()) {
-    <p>Loading product...</p>
+    <p aria-live="polite">Loading product...</p>
   }
 
   @if (error() && !loading()) {
-    <div class="error-state">
+    <div class="error-state" role="alert">
       <p>{{ error() }}</p>
     </div>
   }
@@ -23,6 +23,15 @@
         <button type="button" class="add-to-cart-btn" (click)="onAddToCart()">
           {{ justAdded() ? 'Added!' : 'Add to Cart' }}
         </button>
+        <!-- Separate live region for the confirmation: relying only on the
+             button's own visible text change is inconsistent across screen
+             readers (some announce label changes on a focused element,
+             many don't). An explicit aria-live region guarantees the
+             confirmation is announced regardless of screen reader/focus
+             behaviour - this is what WCAG 4.1.3 (Status Messages) asks for. -->
+        @if (justAdded()) {
+          <p class="visually-hidden" aria-live="polite">{{ p.title }} added to cart.</p>
+        }
       </div>
     </div>
   }

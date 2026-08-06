@@ -34,9 +34,12 @@
     </select>
   </div>
 
-  <!-- Loading state: skeleton grid, not a blank screen -->
+  <!-- Loading state: skeleton grid is purely visual (aria-hidden), with a
+       separate, visually-hidden text announcement so screen reader users
+       aren't left in silence while content loads. -->
   @if (loading()) {
-    <div class="product-grid">
+    <p class="visually-hidden" aria-live="polite">Loading products…</p>
+    <div class="product-grid" aria-hidden="true">
       @for (i of [1, 2, 3, 4, 5, 6]; track i) {
         <div class="skeleton-card">
           <div class="skeleton-image"></div>
@@ -47,9 +50,10 @@
     </div>
   }
 
-  <!-- Error state: real message + retry, not a silent failure -->
+  <!-- Error state: role="alert" ensures this is announced immediately when
+       it appears, not just visible to sighted users. -->
   @if (error() && !loading()) {
-    <div class="error-state">
+    <div class="error-state" role="alert">
       <p>{{ error() }}</p>
       <button type="button" (click)="retryLoad()">Try again</button>
     </div>
@@ -70,8 +74,10 @@
         }
       </div>
     } @else {
-      <!-- Empty state: specific to "no results", not just a blank grid -->
-      <div class="empty-state">
+      <!-- Empty state: specific to "no results", not just a blank grid.
+           aria-live so screen reader users are told why the grid is
+           suddenly empty after searching/filtering, not left guessing. -->
+      <div class="empty-state" aria-live="polite">
         <p>No products match your search or filters.</p>
       </div>
     }
