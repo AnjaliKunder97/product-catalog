@@ -1,7 +1,5 @@
 # Product Catalog
 
-**[Live demo →](https://anjalikunder97.github.io/product-catalog/)**
-
 A self-directed Angular project built to deepen hands-on experience with state
 management, component architecture, and testing at production-app depth —
 not a tutorial project. It's a small e-commerce catalog (browse → filter/sort
